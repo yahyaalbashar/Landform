@@ -1,0 +1,180 @@
+[
+  {
+    "op": "assign",
+    "id": "seed",
+    "target": {
+      "op": "var",
+      "name": "counts",
+      "id": "n1"
+    },
+    "value": {
+      "op": "dict",
+      "pairs": [],
+      "id": "n2"
+    }
+  },
+  {
+    "op": "for",
+    "id": "scan",
+    "var": "w",
+    "iter": {
+      "op": "call",
+      "fn": {
+        "op": "attr",
+        "name": "split",
+        "obj": {
+          "op": "literal",
+          "value": "the quick the lazy the dog",
+          "id": "n5"
+        },
+        "id": "n4"
+      },
+      "args": [
+        {
+          "op": "literal",
+          "value": " ",
+          "id": "n6"
+        }
+      ],
+      "id": "n3"
+    },
+    "body": [
+      {
+        "op": "if",
+        "id": "seen",
+        "test": {
+          "op": "compare",
+          "fn": "in",
+          "left": {
+            "op": "var",
+            "name": "w",
+            "id": "n8"
+          },
+          "right": {
+            "op": "var",
+            "name": "counts",
+            "id": "n9"
+          },
+          "id": "n7"
+        },
+        "then": [
+          {
+            "op": "assign",
+            "id": "bump",
+            "target": {
+              "op": "index",
+              "obj": {
+                "op": "var",
+                "name": "counts",
+                "id": "n11"
+              },
+              "key": {
+                "op": "var",
+                "name": "w",
+                "id": "n12"
+              },
+              "id": "n10"
+            },
+            "value": {
+              "op": "binop",
+              "fn": "+",
+              "left": {
+                "op": "index",
+                "obj": {
+                  "op": "var",
+                  "name": "counts",
+                  "id": "n15"
+                },
+                "key": {
+                  "op": "var",
+                  "name": "w",
+                  "id": "n16"
+                },
+                "id": "n14"
+              },
+              "right": {
+                "op": "literal",
+                "value": 1,
+                "id": "n17"
+              },
+              "id": "n13"
+            }
+          }
+        ],
+        "else": [
+          {
+            "op": "assign",
+            "id": "first",
+            "target": {
+              "op": "index",
+              "obj": {
+                "op": "var",
+                "name": "counts",
+                "id": "n19"
+              },
+              "key": {
+                "op": "var",
+                "name": "w",
+                "id": "n20"
+              },
+              "id": "n18"
+            },
+            "value": {
+              "op": "literal",
+              "value": 1,
+              "id": "n21"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "op": "for",
+    "id": "report",
+    "var": [
+      "word",
+      "n"
+    ],
+    "iter": {
+      "op": "call",
+      "fn": "sorted",
+      "args": [
+        {
+          "op": "call",
+          "fn": {
+            "op": "attr",
+            "name": "items",
+            "obj": {
+              "op": "var",
+              "name": "counts",
+              "id": "n25"
+            },
+            "id": "n24"
+          },
+          "id": "n23"
+        }
+      ],
+      "id": "n22"
+    },
+    "body": [
+      {
+        "op": "call",
+        "id": "line",
+        "fn": "print",
+        "args": [
+          {
+            "op": "var",
+            "name": "word",
+            "id": "n26"
+          },
+          {
+            "op": "var",
+            "name": "n",
+            "id": "n27"
+          }
+        ]
+      }
+    ]
+  }
+]

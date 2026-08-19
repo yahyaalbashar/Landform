@@ -1,0 +1,44 @@
+[
+  {
+    "op": "for", "id": "loop", "var": "i",
+    "iter": {"op": "call", "fn": "range", "args": [
+      {"op": "literal", "value": 1},
+      {"op": "literal", "value": 16}
+    ]},
+    "body": [
+      {
+        "op": "if", "id": "t15",
+        "test": {"op": "compare", "fn": "==", "id": "c15",
+          "left": {"op": "binop", "fn": "%", "left": {"op": "var", "name": "i"},
+                   "right": {"op": "literal", "value": 15}},
+          "right": {"op": "literal", "value": 0}},
+        "then": [{"op": "call", "id": "p15", "fn": "print",
+                  "args": [{"op": "literal", "value": "FizzBuzz"}]}],
+        "else": [
+          {
+            "op": "if", "id": "t3",
+            "test": {"op": "compare", "fn": "==",
+              "left": {"op": "binop", "fn": "%", "left": {"op": "var", "name": "i"},
+                       "right": {"op": "literal", "value": 3}},
+              "right": {"op": "literal", "value": 0}},
+            "then": [{"op": "call", "id": "p3", "fn": "print",
+                      "args": [{"op": "literal", "value": "Fizz"}]}],
+            "else": [
+              {
+                "op": "if", "id": "t5",
+                "test": {"op": "compare", "fn": "==",
+                  "left": {"op": "binop", "fn": "%", "left": {"op": "var", "name": "i"},
+                           "right": {"op": "literal", "value": 5}},
+                  "right": {"op": "literal", "value": 0}},
+                "then": [{"op": "call", "id": "p5", "fn": "print",
+                          "args": [{"op": "literal", "value": "Buzz"}]}],
+                "else": [{"op": "call", "id": "pn", "fn": "print",
+                          "args": [{"op": "var", "name": "i"}]}]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

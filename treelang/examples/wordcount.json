@@ -1,0 +1,47 @@
+[
+  {"op": "assign", "id": "seed",
+   "target": {"op": "var", "name": "counts"},
+   "value": {"op": "dict", "pairs": []}},
+  {
+    "op": "for", "id": "scan", "var": "w",
+    "iter": {"op": "call", "fn": {"op": "attr", "name": "split",
+      "obj": {"op": "literal", "value": "the quick the lazy the dog"}},
+      "args": [{"op": "literal", "value": " "}]},
+    "body": [
+      {
+        "op": "if", "id": "seen",
+        "test": {"op": "compare", "fn": "in",
+          "left": {"op": "var", "name": "w"},
+          "right": {"op": "var", "name": "counts"}},
+        "then": [
+          {"op": "assign", "id": "bump",
+           "target": {"op": "index", "obj": {"op": "var", "name": "counts"},
+                      "key": {"op": "var", "name": "w"}},
+           "value": {"op": "binop", "fn": "+",
+             "left": {"op": "index", "obj": {"op": "var", "name": "counts"},
+                      "key": {"op": "var", "name": "w"}},
+             "right": {"op": "literal", "value": 1}}}
+        ],
+        "else": [
+          {"op": "assign", "id": "first",
+           "target": {"op": "index", "obj": {"op": "var", "name": "counts"},
+                      "key": {"op": "var", "name": "w"}},
+           "value": {"op": "literal", "value": 1}}
+        ]
+      }
+    ]
+  },
+  {
+    "op": "for", "id": "report", "var": ["word", "n"],
+    "iter": {"op": "call", "fn": "sorted", "args": [
+      {"op": "call", "fn": {"op": "attr", "name": "items",
+        "obj": {"op": "var", "name": "counts"}}}
+    ]},
+    "body": [
+      {"op": "call", "id": "line", "fn": "print", "args": [
+        {"op": "var", "name": "word"},
+        {"op": "var", "name": "n"}
+      ]}
+    ]
+  }
+]

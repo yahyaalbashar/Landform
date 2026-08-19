@@ -1,0 +1,173 @@
+[
+  {
+    "op": "for",
+    "id": "loop",
+    "var": "i",
+    "iter": {
+      "op": "call",
+      "fn": "range",
+      "args": [
+        {
+          "op": "literal",
+          "value": 1,
+          "id": "n2"
+        },
+        {
+          "op": "literal",
+          "value": 16,
+          "id": "n3"
+        }
+      ],
+      "id": "n1"
+    },
+    "body": [
+      {
+        "op": "if",
+        "id": "t15",
+        "test": {
+          "op": "compare",
+          "fn": "==",
+          "id": "c15",
+          "left": {
+            "op": "binop",
+            "fn": "%",
+            "left": {
+              "op": "var",
+              "name": "i",
+              "id": "n5"
+            },
+            "right": {
+              "op": "literal",
+              "value": 15,
+              "id": "n6"
+            },
+            "id": "n4"
+          },
+          "right": {
+            "op": "literal",
+            "value": 0,
+            "id": "n7"
+          }
+        },
+        "then": [
+          {
+            "op": "call",
+            "id": "p15",
+            "fn": "print",
+            "args": [
+              {
+                "op": "literal",
+                "value": "FizzBuzz",
+                "id": "n8"
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "op": "if",
+            "id": "t3",
+            "test": {
+              "op": "compare",
+              "fn": "==",
+              "left": {
+                "op": "binop",
+                "fn": "%",
+                "left": {
+                  "op": "var",
+                  "name": "i",
+                  "id": "n11"
+                },
+                "right": {
+                  "op": "literal",
+                  "value": 3,
+                  "id": "n12"
+                },
+                "id": "n10"
+              },
+              "right": {
+                "op": "literal",
+                "value": 0,
+                "id": "n13"
+              },
+              "id": "n9"
+            },
+            "then": [
+              {
+                "op": "call",
+                "id": "p3",
+                "fn": "print",
+                "args": [
+                  {
+                    "op": "literal",
+                    "value": "Fizz",
+                    "id": "n14"
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "op": "if",
+                "id": "t5",
+                "test": {
+                  "op": "compare",
+                  "fn": "==",
+                  "left": {
+                    "op": "binop",
+                    "fn": "%",
+                    "left": {
+                      "op": "var",
+                      "name": "i",
+                      "id": "n17"
+                    },
+                    "right": {
+                      "op": "literal",
+                      "value": 5,
+                      "id": "n18"
+                    },
+                    "id": "n16"
+                  },
+                  "right": {
+                    "op": "literal",
+                    "value": 0,
+                    "id": "n19"
+                  },
+                  "id": "n15"
+                },
+                "then": [
+                  {
+                    "op": "call",
+                    "id": "p5",
+                    "fn": "print",
+                    "args": [
+                      {
+                        "op": "literal",
+                        "value": "Buzz",
+                        "id": "n20"
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "call",
+                    "id": "pn",
+                    "fn": "print",
+                    "args": [
+                      {
+                        "op": "var",
+                        "name": "i",
+                        "id": "n21"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "op": "func_def", "id": "fn", "name": "total", "params": ["items", "rate"],
+    "body": [
+      {"op": "assign", "id": "init",
+       "target": {"op": "var", "name": "out"},
+       "value": {"op": "literal", "value": 0}},
+      {
+        "op": "for", "id": "acc", "var": "x",
+        "iter": {"op": "var", "name": "items"},
+        "body": [
+          {"op": "assign", "id": "step",
+           "target": {"op": "var", "name": "out"},
+           "value": {"op": "binop", "fn": "+",
+             "left": {"op": "var", "name": "out"},
+             "right": {"op": "binop", "fn": "*",
+               "left": {"op": "var", "name": "x"},
+               "right": {"op": "var", "name": "rate"}}}}
+        ]
+      },
+      {"op": "return", "id": "ret",
+       "value": {"op": "call", "fn": "round", "args": [
+         {"op": "var", "name": "out"},
+         {"op": "literal", "value": 2}
+       ]}}
+    ]
+  },
+  {"op": "call", "id": "main", "fn": "print", "args": [
+    {"op": "call", "fn": "total", "args": [
+      {"op": "list", "items": [
+        {"op": "literal", "value": 10},
+        {"op": "literal", "value": 20},
+        {"op": "literal", "value": 30}
+      ]},
+      {"op": "literal", "value": 1.08}
+    ]}
+  ]}
+]

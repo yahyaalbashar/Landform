@@ -1,0 +1,134 @@
+[
+  {
+    "op": "func_def",
+    "id": "fn",
+    "name": "total",
+    "params": [
+      "items",
+      "rate"
+    ],
+    "body": [
+      {
+        "op": "assign",
+        "id": "init",
+        "target": {
+          "op": "var",
+          "name": "out",
+          "id": "n1"
+        },
+        "value": {
+          "op": "literal",
+          "value": 0,
+          "id": "n2"
+        }
+      },
+      {
+        "op": "for",
+        "id": "acc",
+        "var": "x",
+        "iter": {
+          "op": "var",
+          "name": "items",
+          "id": "n3"
+        },
+        "body": [
+          {
+            "op": "assign",
+            "id": "step",
+            "target": {
+              "op": "var",
+              "name": "out",
+              "id": "n4"
+            },
+            "value": {
+              "op": "binop",
+              "fn": "+",
+              "left": {
+                "op": "var",
+                "name": "out",
+                "id": "n6"
+              },
+              "right": {
+                "op": "binop",
+                "fn": "*",
+                "left": {
+                  "op": "var",
+                  "name": "x",
+                  "id": "n8"
+                },
+                "right": {
+                  "op": "var",
+                  "name": "rate",
+                  "id": "n9"
+                },
+                "id": "n7"
+              },
+              "id": "n5"
+            }
+          }
+        ]
+      },
+      {
+        "op": "return",
+        "id": "ret",
+        "value": {
+          "op": "call",
+          "fn": "round",
+          "args": [
+            {
+              "op": "var",
+              "name": "out",
+              "id": "n11"
+            },
+            {
+              "op": "literal",
+              "value": 2,
+              "id": "n12"
+            }
+          ],
+          "id": "n10"
+        }
+      }
+    ]
+  },
+  {
+    "op": "call",
+    "id": "main",
+    "fn": "print",
+    "args": [
+      {
+        "op": "call",
+        "fn": "total",
+        "args": [
+          {
+            "op": "list",
+            "items": [
+              {
+                "op": "literal",
+                "value": 10,
+                "id": "n15"
+              },
+              {
+                "op": "literal",
+                "value": 20,
+                "id": "n16"
+              },
+              {
+                "op": "literal",
+                "value": 30,
+                "id": "n17"
+              }
+            ],
+            "id": "n14"
+          },
+          {
+            "op": "literal",
+            "value": 1.08,
+            "id": "n18"
+          }
+        ],
+        "id": "n13"
+      }
+    ]
+  }
+]
